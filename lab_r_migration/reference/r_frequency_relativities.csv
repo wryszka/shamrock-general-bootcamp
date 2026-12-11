@@ -1,0 +1,19 @@
+"factor","level","relativity"
+"(intercept)","(base)",0.102519565757762
+"age_band","36-50",1
+"age_band","18-25",2.34792846773506
+"age_band","26-35",1.36046678531826
+"age_band","51-65",0.989107774395938
+"age_band","66+",1.28264553739055
+"vehicle_group","B",1
+"vehicle_group","A",0.83786709269633
+"vehicle_group","C",1.19982274457784
+"vehicle_group","D",1.44955005786141
+"region","Rest of Ireland",1
+"region","Cork",1.00647140326355
+"region","Dublin",1.26995134696129
+"region","Galway",0.879185311401928
+"ncd_band","0",1
+"ncd_band","1-2",0.895563345956154
+"ncd_band","3-4",0.79330858253622
+"ncd_band","5+",0.649416186406754

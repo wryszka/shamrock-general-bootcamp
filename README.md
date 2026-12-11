@@ -110,3 +110,7 @@ notebooks/
   06_demo_ai_functions_fnol.py
 solutions/                    # instructor versions with all TODOs completed
 ```
+
+
+## Extra lab: legacy R model → Databricks with AI
+`lab_r_migration/`: rebuild an RStudio pricing GLM in Python with Genie Code and reconcile it to the R original (relativities to 0.01%, premiums to the cent). Free Edition friendly. See `lab_r_migration/README.md`.

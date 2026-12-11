@@ -1,0 +1,7 @@
+quote_id,age_band,vehicle_group,region,ncd_band
+Q1,18-25,D,Dublin,0
+Q2,36-50,B,Rest of Ireland,5+
+Q3,66+,A,Galway,5+
+Q4,26-35,C,Cork,1-2
+Q5,51-65,B,Dublin,3-4
+Q6,18-25,A,Rest of Ireland,1-2
