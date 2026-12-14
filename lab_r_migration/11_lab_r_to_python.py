@@ -42,12 +42,19 @@
 
 # MAGIC %md
 # MAGIC ## 1 · Understand: this is the script you've been handed
-# MAGIC Run the cell to print it. Then ask Genie Code:
-# MAGIC > *Explain the R script printed by the cell above to a pricing analyst: what each model is, the base levels, the offset and the weights.*
+# MAGIC Run the cell to print it. Then run the `prompt(1)` cell, copy its output and paste it into Genie Code.
+# MAGIC
+# MAGIC > **Why are we translating instead of running the R?** Databricks **Free Edition can't run R** (serverless only).
+# MAGIC > **Full Databricks can**: the same script runs unchanged in a notebook on classic compute. Today you practise
+# MAGIC > the move to Python, which is what most teams do when they standardise.
 
 # COMMAND ----------
 
 print(LEGACY_R)
+
+# COMMAND ----------
+
+prompt(1)
 
 # COMMAND ----------
 
@@ -58,14 +65,11 @@ display(spark.table(f"{FQ}.lab_motor_policies").limit(10))
 
 # MAGIC %md
 # MAGIC ## 2 · Translate the frequency model
-# MAGIC Suggested prompt (paste it into Genie Code):
-# MAGIC > *Translate the frequency GLM from the R script above into Python with statsmodels. Read the table
-# MAGIC > `{FQ}.lab_motor_policies` with spark and convert it to pandas. Keep the same base levels as the R `relevel()`
-# MAGIC > calls, the Poisson family with log link and log(exposure) as an offset. Then build a pandas DataFrame
-# MAGIC > `freq_rel` with columns `factor`, `level`, `relativity` (exp of each coefficient): one row per level of each
-# MAGIC > factor, base levels with relativity 1, plus a row factor='(intercept)' for the intercept.*
-# MAGIC
-# MAGIC Tip: `print(FQ)` shows your table prefix, so use the real name in the prompt.
+# MAGIC Run `prompt(2)`, copy the output into Genie Code, read the code it writes, then run it.
+
+# COMMAND ----------
+
+prompt(2)
 
 # COMMAND ----------
 
@@ -80,8 +84,11 @@ check_relativities(freq_rel, "frequency")
 
 # MAGIC %md
 # MAGIC ## 3 · Translate the severity model
-# MAGIC > *Now translate the severity GLM the same way: Gamma family, log link, only policies with claims, weighted by
-# MAGIC > claim_count as in R's `weights =`. Put the result in `sev_rel` with the same columns.*
+# MAGIC Run `prompt(3)`, paste into Genie Code, run the code.
+
+# COMMAND ----------
+
+prompt(3)
 
 # COMMAND ----------
 
@@ -96,9 +103,11 @@ check_relativities(sev_rel, "severity")
 
 # MAGIC %md
 # MAGIC ## 4 · Price the sample quotes
-# MAGIC > *Read `{FQ}.lab_sample_quotes`, predict expected frequency for one year of exposure and expected severity with
-# MAGIC > the two models, and build `quotes` with columns `quote_id`, `exp_frequency`, `exp_severity`, and
-# MAGIC > `risk_premium` = frequency × severity rounded to 2 decimals.*
+# MAGIC Run `prompt(4)`, paste into Genie Code, run the code.
+
+# COMMAND ----------
+
+prompt(4)
 
 # COMMAND ----------
 
@@ -113,10 +122,13 @@ check_premiums(quotes)
 
 # MAGIC %md
 # MAGIC ## 5 · Govern: save the relativities where the rating team (and auditors) can find them
-# MAGIC > *Save `freq_rel` and `sev_rel` as Delta tables `lab_frequency_relativities` and `lab_severity_relativities` in
-# MAGIC > `{FQ}`, with a table comment saying which model and date produced them.*
+# MAGIC Run `prompt(5)`, paste into Genie Code, run the code.
 # MAGIC
 # MAGIC Then open **Catalog** (left bar), find your tables and look at **History** and **Lineage**.
+
+# COMMAND ----------
+
+prompt(5)
 
 # COMMAND ----------
 

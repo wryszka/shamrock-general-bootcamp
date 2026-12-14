@@ -85,3 +85,29 @@ def check_premiums(your_df):
     return bool(m["ok"].all())
 
 print("Checkers ready: check_relativities(df, 'frequency' | 'severity'), check_premiums(df)")
+
+# COMMAND ----------
+
+# Ready-to-paste Genie Code prompts, with YOUR table names filled in
+PROMPTS = {
+    1: "Explain the R script printed in this notebook to a pricing analyst: what each model is, the base levels, the offset and the weights.",
+    2: (f"Translate the frequency GLM from the R script in this notebook into Python with statsmodels. "
+        f"Read the table {FQ}.lab_motor_policies with spark and convert it to pandas. Keep the same base levels as the R "
+        f"relevel() calls (age_band '36-50', vehicle_group 'B', region 'Rest of Ireland', ncd_band '0'), the Poisson family "
+        f"with log link and log(exposure) as an offset. Then build a pandas DataFrame freq_rel with columns factor, level, "
+        f"relativity (exp of each coefficient): one row per level of each factor, base levels with relativity 1, plus a row "
+        f"with factor '(intercept)' for the intercept."),
+    3: ("Now translate the severity GLM the same way: Gamma family, log link, only policies with claim_count > 0, weighted "
+        "by claim_count as in R's weights = (use var_weights in statsmodels). Put the result in sev_rel with the same "
+        "columns factor, level, relativity."),
+    4: (f"Read {FQ}.lab_sample_quotes into pandas. Predict expected frequency for one year of exposure (offset 0) and "
+        f"expected severity with the two models, and build a DataFrame quotes with columns quote_id, exp_frequency, "
+        f"exp_severity and risk_premium = exp_frequency * exp_severity rounded to 2 decimals."),
+    5: (f"Save freq_rel and sev_rel as Delta tables {FQ}.lab_frequency_relativities and {FQ}.lab_severity_relativities "
+        f"(overwrite), each with a table comment saying which model produced it and today's date."),
+}
+
+def prompt(step):
+    print(f"Step {step}: copy everything below into Genie Code\n" + "-" * 60 + f"\n{PROMPTS[step]}\n" + "-" * 60)
+
+print(f"Prompts ready: run prompt(1) ... prompt(5). Your tables are in {FQ}")

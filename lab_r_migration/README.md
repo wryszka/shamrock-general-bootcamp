@@ -14,7 +14,8 @@ Synthetic data for a fictional insurer, Shamrock General. Illustrative only.
 | `data/` | The policy extract (30,000 policies) and 6 sample quotes |
 | `reference/` | **What the R script actually produced**: run on R 4.4.0 on a classic Databricks cluster, not hand-typed |
 | `10_setup.py` | Loads it all into governed tables and defines `check_relativities()` / `check_premiums()` |
-| `11_lab_r_to_python.py` | **The attendee notebook**: steps, suggested Genie Code prompts, check cells |
+| `11_lab_r_to_python.py` | **The attendee notebook**: steps, `prompt(n)` cells that print ready-to-paste Genie Code prompts with each person's table names, check cells |
+| `ATTENDEE_GUIDE.md` | **Hand this to attendees**: links, setup clicks, the five steps, what to do when a check fails |
 | `../solutions/lab_r_to_python_solution.py` | Facilitator answer (statsmodels + the SQL rating stretch). Passes all checks |
 
 ## Starting it (attendees, about 3 min)
